@@ -1,0 +1,38 @@
+# Validation record
+
+Local checks performed on 26 November 2026:
+
+| Check | Coverage |
+| --- | --- |
+| Windows x64 MSVC 19.40, Debug, /W4 /WX /permissive- | Complete build and integration suite |
+| Windows x64 clang-cl 19.1.5, Debug, warnings as errors | Complete build and integration suite |
+| Android ARM64 NDK 27.2.12479018, API 26, Release | Cross-compilation of Core, Sync, UI bridge, Attachments and RTC |
+| Core without CyTransport/CyPSend/CyRTC | Standalone build/test, install and independent consumer |
+| FrontendBridge without Sync/media | Build and standalone JSON-RPC demo |
+| Attachments without Sync/FrontendBridge/RTC | Standalone source build; installed-package consumer with unrelated targets absent |
+| Full install and installed-package fallback | Independent consumer and fresh root build using installed CyLink packages |
+| Embedded C coexistence | Consumer defines its own SQLite/Monocypher/Markdown symbols |
+| Provenance | Fourteen recorded upstream source/notice SHA-256 values and generated private symbol map |
+
+The suite in `tests/Functional.cpp` passed 1,749 assertions with both Windows compilers. It exercises:
+
+1. RFC 8032 known-answer signature, sealed-key recipient/context isolation, HLC rollback/merge/overflow.
+2. Pending offline proposals, owner confirmation, valid edits, malicious backdating after revocation, forged receipts, author tampering, multi-hop delegation revocation, sequence reuse and out-of-order mutation/deletion recovery.
+3. Automatic private epoch/key rotation, remaining/removed members, inability to decrypt new bodies with the old key, and private attachment lookup.
+4. Equal-HLC pagination without loss/duplicates, JSON-RPC batches/notifications/errors, attachment retrieval beyond 1,000 messages, CommonMark/GFM nodes and unsafe URL rejection.
+5. Segment proposal/receipt round trips, physical writer exclusion, torn-tail repair, corrupt-record rejection, idempotency, authority order after database restart and durable reservation of author sequence numbers before proposals leave the process.
+6. Genuine CyTransport Loopback with small receive windows, on-demand history, automatic proposal/receipt publication, ephemeral expiry, terminal revocation delivery and live reconciliation after scheduler saturation.
+7. Genuine CyPSend transfer of 200,000 bytes with signed BLAKE3 metadata/content comparison, unsolicited offer rejection, persistent source catalog after provider restart, cancellation and revoked download denial.
+8. Multi-peer discovery without source hints, verified-cache relay after restart, a newly connected source during discovery, configurable attempt exhaustion, corrupt/refusing/silent/stalled/disconnected/revoked-source failover, a dishonest peer sending different content through genuine CyPSend, rejection of unauthorized availability probes, cancellation/late-reply isolation, revoked cached-request denial, staging cleanup and terminal local storage errors. Completion is checked exactly once per operation.
+9. Native CyPSend partial-block resume across sources for a 1.5 MiB file, measured both by progress snapshots and actual second-session byte counters. The tests require reuse of at least 256 KiB after disconnect or source revocation; after intentional corruption of a saved block, the final content must be repaired while at least 192 KiB is still reused. They cover a complete staged file resumed with zero new file payload, opt-out/full-retransfer behavior, concurrent same-content operations with independent staging, cancellation/recipient revocation after partial reception and terminal cleanup.
+10. Durable attachment restart with real Engine/provider recreation from disk, explicit and transparent resume, a changed source after restart, rehash/repair of saved corrupt blocks, unchanged operation IDs and measured network savings. It also covers offline revocation/reference removal, missing history deferred until synchronization, changed authority pins, wrong identities, exclusive cache ownership, cancellation of saved jobs, disabled persistence, bounded journal capacity, invalid staging paths and a network-unavailable retry that retains its blocks.
+11. Separate test processes are terminated without destructors/shutdown while receiving a 1.5 MiB file, both during ordinary transfer and after committing a manual pause. The parent reopens SQLite history/catalog and resumes from the saved CyPSend bitfield through another source. The paused case must emit no automatic traffic or progress and reject an implicit download before explicit resume. Both require at least 256 KiB reused, a correct final BLAKE3 and less than the full payload on the new connection. Windows uses native process termination; POSIX test support is provided but was not executed here.
+12. Automatic startup with an authority frontier ahead of the old disk ACL, followed by actual TransportSync control catch-up before any source traffic. It covers generic host readiness, delayed availability with no direct fetch on a negative probe, retry backoff, offline revocation, rejection of relay/stale-nonce frontier replies, opt-out, cancellation while waiting, authority disconnect/reconnect with partial reuse and a one-transfer concurrency limit across multiple durable jobs. The independent installed Attachments consumer also restores a cached job automatically without Sync/UI/RTC.
+13. Manual pause of queued, active and automatically started downloads; idempotent per-operation/all-attachment pause; exactly one completion per run; immediate resume through the native writer-draining barrier; verified block reuse from a different source even with source-change resume disabled; freed concurrency slots and failed-capacity resume preserving the pause. Engine/provider recreation preserves the flag, skips readiness/source work and blocks implicit download. Revocation/deletion still purge paused jobs, missing history cannot clear their pause, cancellation remains terminal, and nonpersistent pause expires at shutdown. Legacy nine-column catalogs migrate without losing jobs; invalid pause values and future schemas fail closed. The installed Attachments-only consumer exercises persistent pause and explicit resume without Sync/UI/RTC.
+14. Genuine CyRTC negotiation and datagrams for PCMU payloads, fragmented camera frames, simultaneous camera activation, independent screen sharing and revocation closure.
+
+The file and media tests use actual dependency implementations, not chat-specific mocks. Encoded media payloads are deterministic test frames; no microphone/camera hardware is opened. The host pipeline hook permits native CyRTC pipelines without making them a Core dependency.
+
+Reproduce with `tools/build.cmd`, `tools/build-clang.cmd`, `tools/validate-modules.cmd`, `tools/validate-package.cmd`, `tools/build-android.cmd`, `python tools/check_vendor.py` and `python tools/generate_private_symbols.py --check`. The complete Windows suites took about 63 seconds (MSVC) and 60 seconds (clang-cl) in this run. Individual groups can be selected with `cyptchat_tests --filter "manual attachment"`; the full CTest budget is 240 seconds to accommodate the additional crash/restart scenarios and slower hosts. Local transcripts are kept under ignored `build/`; test directories are removed on completion.
+
+Linux/macOS native CI jobs are defined in `.github/workflows/ci.yml` and require repository access to the CyLink dependencies (optional `CYLINK_REPOSITORIES_TOKEN` for private repositories). Those jobs were not run in this Windows workspace. Android device runtime, production TLS/QUIC network conditions, native media hardware and independent security auditing remain separate integration validation; a cross-build is not a runtime test.

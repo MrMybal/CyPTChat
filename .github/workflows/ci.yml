@@ -1,0 +1,53 @@
+name: CyPTChat
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  core:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify vendored sources and symbol map
+        run: |
+          python tools/check_vendor.py
+          python tools/generate_private_symbols.py --check
+      - name: Configure independent Core
+        run: cmake -S . -B build/core -DCMAKE_BUILD_TYPE=Release -DCYPTCHAT_BUILD_SYNC=OFF -DCYPTCHAT_BUILD_FRONTEND_BRIDGE=OFF -DCYPTCHAT_BUILD_ATTACHMENTS=OFF -DCYPTCHAT_BUILD_RTC=OFF -DCYPTCHAT_BUILD_EXAMPLES=OFF -DCYPTCHAT_BUILD_TESTS=ON -DCYPTCHAT_WARNINGS_AS_ERRORS=ON
+      - run: cmake --build build/core --config Release --parallel 4
+      - run: ctest --test-dir build/core -C Release --output-on-failure
+      - run: cmake --install build/core --config Release --prefix build/install
+      - name: Verify Core package without CyLink dependencies
+        run: cmake -S tests/core-package -B build/consumer -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=${{ github.workspace }}/build/install
+      - run: cmake --build build/consumer --config Release
+  integration:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: CyPTChat
+      - uses: actions/checkout@v4
+        with:
+          repository: MrMybal/CyTransport
+          path: CyTransport
+          token: ${{ secrets.CYLINK_REPOSITORIES_TOKEN || github.token }}
+      - uses: actions/checkout@v4
+        with:
+          repository: MrMybal/CyPSend
+          path: CyPSend
+          token: ${{ secrets.CYLINK_REPOSITORIES_TOKEN || github.token }}
+      - uses: actions/checkout@v4
+        with:
+          repository: MrMybal/CyRTC
+          path: CyRTC
+          token: ${{ secrets.CYLINK_REPOSITORIES_TOKEN || github.token }}
+      - run: cmake -S CyPTChat -B build/full -DCMAKE_BUILD_TYPE=Release -DCYPTCHAT_CYTRANSPORT_SOURCE_DIR=${{ github.workspace }}/CyTransport -DCYPTCHAT_CYPSEND_SOURCE_DIR=${{ github.workspace }}/CyPSend -DCYPTCHAT_CYRTC_SOURCE_DIR=${{ github.workspace }}/CyRTC -DCYPTCHAT_BUILD_TESTS=ON -DCYPTCHAT_WARNINGS_AS_ERRORS=ON
+      - run: cmake --build build/full --config Release --parallel 4
+      - run: ctest --test-dir build/full -C Release --output-on-failure

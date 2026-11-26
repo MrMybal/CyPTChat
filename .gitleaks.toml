@@ -1,0 +1,17 @@
+title = "CyPTChat"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Unmodified SQLite API aliases and FTS5 row identifier"
+condition = "AND"
+paths = ['''(^|[/\\])third_party[/\\]sqlite[/\\]sqlite3\.c$''']
+regexTarget = "match"
+regexes = [
+  '''^sqlite3_api->(?:column_bytes16|soft_heap_limit64|hard_heap_limit64)\s*$''',
+  '''^iKey==FTS5_AVERAGES_ROWID\s*$'''
+]

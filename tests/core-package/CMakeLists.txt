@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.24)
+project(CoreConsumer LANGUAGES CXX)
+find_package(CyPTChat CONFIG REQUIRED COMPONENTS Core)
+if(TARGET CyTransport::CyTransport OR TARGET CyPSend::Core OR TARGET CyRTC::Core)
+    message(FATAL_ERROR "Core-only package unexpectedly loaded network/media dependencies")
+endif()
+add_executable(consumer main.cpp)
+target_link_libraries(consumer PRIVATE CyPTChat::Core)

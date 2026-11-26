@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.24)
+project(CyPTChatConsumer LANGUAGES CXX)
+find_package(CyPTChat 0.1 CONFIG REQUIRED COMPONENTS Core Sync FrontendBridge)
+add_executable(consumer main.cpp)
+target_link_libraries(consumer PRIVATE CyPTChat::CyPTChat)

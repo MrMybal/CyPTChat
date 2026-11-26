@@ -1,0 +1,3 @@
+SQLite is in the public domain.
+https://sqlite.org/copyright.html
+See the blessing at the beginning of sqlite3.c.
