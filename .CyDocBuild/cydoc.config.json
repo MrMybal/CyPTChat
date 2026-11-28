@@ -7,5 +7,5 @@
   "content": "manual",
   "assets": "assets",
   "out": "../Documentation",
-  "modules": []
+  "modules": ["graph"]
 }

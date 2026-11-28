@@ -3,10 +3,12 @@ id: attachments
 title: Attachment transfers
 description: Publish, discover, download, pause and recover authorized files with CyPSend.
 section: Guides
-parent: integration
-order: 40
-revision: 1
+order: 60
+revision: 2
+previous: tutorial
+next: rtc
 ---
+
 
 ## Publish and download {#download}
 
@@ -73,3 +75,11 @@ Use `onAutomaticResume(operationId, result)` for automatic runs in the new proce
 | `automaticRetryMinimum/Maximum` | 1 / 30 seconds | Exponential retry bounds |
 
 One OS-locked provider owns a cache. Never share it between identities or live providers. Legacy catalogs migrate to the pause-aware schema; older binaries reject its versioned marker. There is no automatic quota/eviction for completed objects. Protect the local cache using the application's disk policy. See [limits](doc:limits#files).
+
+## Understand the recovery states {#recovery-flow}
+
+```diagram
+{"type":"flow","title":"Saved downloads and manual pause","description":"Automatic startup considers only unpaused jobs. Manual resume checks current rights and capacity; cancellation or known revocation removes the job.","nodes":[{"id":"saved","label":"Saved, unpaused job","x":20,"y":20,"link":"doc:attachments#restart"},{"id":"gate","label":"Fresh rights + available source","x":300,"y":20,"kind":"decision"},{"id":"active","label":"Active download","x":600,"y":20},{"id":"paused","label":"Paused job + retained blocks","x":600,"y":230,"link":"doc:attachments#pause"},{"id":"resume","label":"Explicit resume + rights/slot checks","x":300,"y":230},{"id":"removed","label":"Cancel / known revocation: remove job","x":20,"y":370}],"edges":[{"from":"saved","to":"gate"},{"from":"gate","to":"active","label":"Ready"},{"from":"active","to":"paused","label":"Pause"},{"from":"paused","to":"resume","label":"User resumes"},{"from":"resume","to":"active","label":"Valid"},{"from":"paused","to":"removed"}]}
+```
+
+An automatic run waiting for fresh controls is different from a manual pause. Check the saved `paused` flag before deciding to resume; a retry timer or new source never clears it. See [download diagnosis](doc:troubleshooting#downloads) for the corresponding errors and actions.

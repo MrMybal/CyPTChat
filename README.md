@@ -53,6 +53,8 @@ Request `Sync`, `Attachments` or `RTC` only when needed. `CyPTChat::CyPTChat` ag
 
 Open [Documentation/Documentation.html](Documentation/Documentation.html#/en/overview) from your local checkout for the searchable English/French manual. Keep its complete `DocData` directory alongside it. Reading requires no Node.js or web server.
 
+Start with the [Core-only quickstart](Documentation/Documentation.html#/en/quickstart), continue with the [two-peer tutorial](Documentation/Documentation.html#/en/tutorial), or open [troubleshooting](Documentation/Documentation.html#/en/troubleshooting) for an existing integration. The CyDoc 0.2.0 reader includes guided previous/next links, section-aware search and accessible module/authorization/recovery diagrams.
+
 ## Source, build and required libraries
 
 ```sh
@@ -108,7 +110,7 @@ CyPTChat is [MIT](LICENSE). Keep the complete [third-party notices](third_party/
 | [CyTransport](https://github.com/MrMybal/CyTransport) | [MIT](third_party/licenses/CyTransport.txt) | Optional networking, Attachments and RTC |
 | [CyPSend](https://github.com/MrMybal/CyPSend) | [MIT](third_party/licenses/CyPSend.txt), with its BLAKE3 notice | Optional Attachments Core/Blake3 |
 | [CyRTC](https://github.com/MrMybal/CyRTC) | [MIT](third_party/licenses/CyRTC.txt) | Optional RTC Core; devices/codecs selected by the host |
-| [CyDoc 0.1.0](https://github.com/MrMybal/CyDoc) | [MIT and reader notices](Documentation/DocData/notices) | Offline manual only; no C++ runtime dependency |
+| [CyDoc 0.2.0](https://github.com/MrMybal/CyDoc) | [MIT and reader notices](Documentation/DocData/notices) | Offline manual only; no C++ runtime dependency |
 
 ## References and links
 

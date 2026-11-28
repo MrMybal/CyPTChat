@@ -3,9 +3,10 @@ id: bridge
 title: Façade pour UI native et WebView
 description: Raccorder JSON-RPC local, notifications, historique stable et politique de pièces jointes.
 section: Guides
-parent: integration
-order: 60
-sourceRevision: 1
+order: 80
+sourceRevision: 2
+previous: rtc
+next: lifecycle
 ---
 
 ## Frontière locale de confiance {#boundary}

@@ -3,9 +3,10 @@ id: bridge
 title: Native UI and WebView bridge
 description: Bind local JSON-RPC, notifications, stable history and attachment policy to your application.
 section: Guides
-parent: integration
-order: 60
-revision: 1
+order: 80
+revision: 2
+previous: rtc
+next: lifecycle
 ---
 
 ## Trusted local boundary {#boundary}

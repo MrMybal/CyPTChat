@@ -2,11 +2,13 @@
 id: authorization
 title: Identity and authorization
 description: Persist identities, pin guild owners and apply certified RBAC and private-channel keys.
-section: Guides
-parent: integration
-order: 20
-revision: 1
+section: Concepts
+order: 30
+revision: 2
+previous: quickstart
+next: sync
 ---
+
 
 ## Persist and pin identities {#identity}
 
@@ -29,3 +31,11 @@ Private message bodies use XChaCha20-Poly1305, with sealed recipient key shares.
 ## Revocation during operation {#revocation}
 
 Adapters check current certified local rights and stop/reject unauthorized traffic once controls arrive. Disconnected peers cannot instantly learn remote revocations. Automatic saved downloads use a fresh authority frontier or a trusted host synchronization gate; explicit manual requests require the host to synchronize controls first. See [attachment recovery](doc:attachments#restart) and [limits](doc:limits#authorization).
+
+## From a proposal to a visible message {#decision-flow}
+
+```diagram
+{"type":"sequence","title":"Owner-certified confirmation","description":"The UI can show pending work, but confirmed history requires the pinned owner's decision. An unavailable owner leaves the proposal pending.","actors":[{"id":"client","label":"Client Engine"},{"id":"owner","label":"Owner Engine"},{"id":"ui","label":"Application UI"}],"messages":[{"from":"client","to":"ui","label":"Pending proposal"},{"from":"client","to":"owner","label":"Signed proposal"},{"from":"owner","to":"client","label":"Approve or deny receipt","reply":true},{"from":"client","to":"ui","label":"Accepted history or rejection"}]}
+```
+
+The receipt binds the action to the certified control frontier. A local timestamp is not a replacement. Follow the [two-peer tutorial](doc:tutorial#walkthrough) to observe the round trip, or [message diagnosis](doc:troubleshooting#messages) if confirmation never arrives.

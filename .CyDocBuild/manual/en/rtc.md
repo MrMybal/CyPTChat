@@ -3,9 +3,10 @@ id: rtc
 title: Voice, camera and screen
 description: Connect actual CyRTC sessions to the host's encoded-frame or native pipeline integration.
 section: Guides
-parent: integration
-order: 50
-revision: 1
+order: 70
+revision: 2
+previous: attachments
+next: bridge
 ---
 
 ## Join and send frames {#sessions}

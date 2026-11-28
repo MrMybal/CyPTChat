@@ -1,5 +1,7 @@
 # Host application integration
 
+The offline manual provides the [guided integration path in English](../Documentation/Documentation.html#/en/integration) and [French](../Documentation/Documentation.html#/fr/integration), a [Core-only executable quickstart](../Documentation/Documentation.html#/en/quickstart), and [troubleshooting](../Documentation/Documentation.html#/en/troubleshooting). Open the complete exported folder locally; this Markdown reference keeps its existing API examples and links.
+
 ## Choosing modules
 
 ```cmake

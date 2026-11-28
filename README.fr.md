@@ -53,6 +53,8 @@ Cette configuration UI locale ne charge pas CyTransport/CyPSend/CyRTC. Ajouter l
 
 Ouvrir [Documentation/Documentation.html](Documentation/Documentation.html#/fr/overview) depuis les sources locales pour le manuel anglais/français avec recherche. Conserver son dossier `DocData` complet à côté. La lecture ne nécessite ni Node.js ni serveur web.
 
+Commencer par la [prise en main Core seule](Documentation/Documentation.html#/fr/quickstart), poursuivre avec le [tutoriel à deux pairs](Documentation/Documentation.html#/fr/tutorial), ou consulter la [résolution de problèmes](Documentation/Documentation.html#/fr/troubleshooting) pour une intégration existante. Le lecteur CyDoc 0.2.0 propose des liens précédent/suivant guidés, une recherche par section et des schémas accessibles des modules, autorisations et reprises.
+
 ## Sources, compilation et bibliothèques nécessaires
 
 ```sh
@@ -108,7 +110,7 @@ CyPTChat est sous licence [MIT](LICENSE). Conserver les [notices tierces complè
 | [CyTransport](https://github.com/MrMybal/CyTransport) | [MIT](third_party/licenses/CyTransport.txt) | Réseau optionnel, Attachments et RTC |
 | [CyPSend](https://github.com/MrMybal/CyPSend) | [MIT](third_party/licenses/CyPSend.txt), avec sa notice BLAKE3 | Attachments Core/Blake3 optionnel |
 | [CyRTC](https://github.com/MrMybal/CyRTC) | [MIT](third_party/licenses/CyRTC.txt) | RTC Core optionnel ; périphériques/codecs choisis par l’hôte |
-| [CyDoc 0.1.0](https://github.com/MrMybal/CyDoc) | [MIT et notices du lecteur](Documentation/DocData/notices) | Manuel local uniquement ; aucune dépendance d’exécution C++ |
+| [CyDoc 0.2.0](https://github.com/MrMybal/CyDoc) | [MIT et notices du lecteur](Documentation/DocData/notices) | Manuel local uniquement ; aucune dépendance d’exécution C++ |
 
 ## Références et liens
 

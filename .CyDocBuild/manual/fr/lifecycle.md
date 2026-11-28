@@ -3,9 +3,10 @@ id: lifecycle
 title: Cycle de vie et stockage local
 description: Gérer les workers, transmettre les callbacks et arrêter les fournisseurs sans concurrence entre écrivains.
 section: Exploitation
-parent: overview
-order: 80
-sourceRevision: 1
+order: 90
+sourceRevision: 2
+previous: bridge
+next: troubleshooting
 ---
 
 ## Propriété des workers et callbacks {#threads}

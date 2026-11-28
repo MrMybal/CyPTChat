@@ -3,9 +3,10 @@ id: sync
 title: Synchronization
 description: Exchange proposals, decisions and history over CyTransport or writer-owned file segments.
 section: Guides
-parent: integration
-order: 30
-revision: 1
+order: 40
+revision: 2
+previous: authorization
+next: tutorial
 ---
 
 ## Network replication {#network}

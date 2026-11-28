@@ -3,9 +3,10 @@ id: api
 title: Carte des API publiques
 description: Trouver en-têtes publics, opérations, résultats et contrats des callbacks sans listings d’implémentation.
 section: Référence
-parent: overview
-order: 70
-sourceRevision: 1
+order: 120
+sourceRevision: 2
+previous: limits
+next: licensing
 ---
 
 ## Core {#core}

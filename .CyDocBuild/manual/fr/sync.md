@@ -3,9 +3,10 @@ id: sync
 title: Synchronisation
 description: Échanger propositions, décisions et historique avec CyTransport ou des segments à écrivain unique.
 section: Guides
-parent: integration
-order: 30
-sourceRevision: 1
+order: 40
+sourceRevision: 2
+previous: authorization
+next: tutorial
 ---
 
 ## Réplication réseau {#network}

@@ -3,9 +3,10 @@ id: lifecycle
 title: Lifecycle and local storage
 description: Own workers, dispatch callbacks and shut down providers without racing their writers.
 section: Operations
-parent: overview
-order: 80
-revision: 1
+order: 90
+revision: 2
+previous: bridge
+next: troubleshooting
 ---
 
 ## Worker and callback ownership {#threads}

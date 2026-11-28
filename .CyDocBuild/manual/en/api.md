@@ -3,9 +3,10 @@ id: api
 title: Public API map
 description: Find public headers, operations, result types and callback contracts without implementation listings.
 section: Reference
-parent: overview
-order: 70
-revision: 1
+order: 120
+revision: 2
+previous: limits
+next: licensing
 ---
 
 ## Core {#core}

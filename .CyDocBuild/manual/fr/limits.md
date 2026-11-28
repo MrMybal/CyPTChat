@@ -2,10 +2,11 @@
 id: limits
 title: Limites de fonctionnement
 description: Comprendre disponibilité de l’autorité, bornes de reprise, topologie RTC et responsabilités de l’hôte.
-section: Exploitation
-parent: overview
-order: 90
-sourceRevision: 1
+section: Référence
+order: 110
+sourceRevision: 2
+previous: troubleshooting
+next: api
 ---
 
 ## Autorisation et disponibilité {#authorization}

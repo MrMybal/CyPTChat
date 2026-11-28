@@ -3,9 +3,10 @@ id: rtc
 title: Voix, caméra et écran
 description: Raccorder de vraies sessions CyRTC aux trames encodées ou pipelines natifs de l’hôte.
 section: Guides
-parent: integration
-order: 50
-sourceRevision: 1
+order: 70
+sourceRevision: 2
+previous: attachments
+next: bridge
 ---
 
 ## Rejoindre et envoyer des trames {#sessions}

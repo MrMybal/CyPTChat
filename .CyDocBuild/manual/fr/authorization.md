@@ -2,11 +2,13 @@
 id: authorization
 title: Identité et autorisation
 description: Conserver les identités, fixer les propriétaires et appliquer RBAC certifié et clés des salons privés.
-section: Guides
-parent: integration
-order: 20
-sourceRevision: 1
+section: Concepts
+order: 30
+sourceRevision: 2
+previous: quickstart
+next: sync
 ---
+
 
 ## Conserver et fixer les identités {#identity}
 
@@ -29,3 +31,11 @@ Les corps des messages privés utilisent XChaCha20-Poly1305, avec partage de cl�
 ## Révocation pendant l’utilisation {#revocation}
 
 Les adaptateurs vérifient les droits locaux certifiés et arrêtent/refusent les échanges interdits à réception des contrôles. Un pair déconnecté ne connaît pas instantanément les révocations distantes. Les téléchargements sauvegardés automatiques utilisent une frontière récente de l’autorité ou une barrière de synchronisation fournie par l’hôte ; les requêtes manuelles demandent une synchronisation préalable des contrôles. Consultez la [reprise des pièces jointes](doc:attachments#restart) et les [limites](doc:limits#authorization).
+
+## D’une proposition au message visible {#decision-flow}
+
+```diagram
+{"type":"sequence","title":"Confirmation certifiée par le propriétaire","description":"L’UI peut afficher le travail en attente, mais l’historique confirmé exige la décision du propriétaire fixé. S’il est indisponible, la proposition reste en attente.","actors":[{"id":"client","label":"Engine client"},{"id":"owner","label":"Engine propriétaire"},{"id":"ui","label":"Interface applicative"}],"messages":[{"from":"client","to":"ui","label":"Proposition en attente"},{"from":"client","to":"owner","label":"Proposition signée"},{"from":"owner","to":"client","label":"Reçu d’acceptation ou refus","reply":true},{"from":"client","to":"ui","label":"Historique accepté ou rejet"}]}
+```
+
+Le reçu lie l’action à la frontière de contrôle certifiée. Un horodatage local ne le remplace pas. Suivez le [tutoriel à deux pairs](doc:tutorial#walkthrough) pour observer l’aller-retour, ou le [diagnostic des messages](doc:troubleshooting#messages) si la confirmation n’arrive pas.

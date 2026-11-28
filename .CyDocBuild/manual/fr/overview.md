@@ -2,10 +2,13 @@
 id: overview
 title: CyPTChat
 description: Intégrer une messagerie modulaire, des transferts autorisés et des sessions RTC dans une application C++20.
-section: CyPTChat
+section: Commencer
 order: 0
-sourceRevision: 1
+sourceRevision: 2
+previous: ""
+next: integration
 ---
+
 
 ## Commencer {#getting-started}
 
@@ -30,3 +33,11 @@ CyPTChat 0.1.0 est une bibliothèque en développement pour les applications nat
 | Gérer workers, arrêt et stockage local | [Cycle de vie](doc:lifecycle) |
 
 Consultez les [limites de fonctionnement](doc:limits) et les [licences](doc:licensing) avant distribution. Ce manuel s’ouvre directement depuis les fichiers locaux : gardez `Documentation.html` avec son dossier `DocData` complet. Recherche, navigation et changement de langue fonctionnent sans serveur web.
+
+## Choisir un parcours {#reading-paths}
+
+- **Première intégration :** [choisir les modules](doc:integration#modules) → [exécuter une conversation locale](doc:quickstart) → [comprendre identité et décisions](doc:authorization) → [connecter deux pairs](doc:tutorial).
+- **Ajouter une capacité :** ouvrez les [pièces jointes](doc:attachments), [RTC](doc:rtc) ou la [façade UI](doc:bridge). Chaque guide précise sa cible optionnelle et les objets fournis par l’hôte.
+- **Une intégration fonctionne mal :** commencez par la [résolution de problèmes](doc:troubleshooting), puis les [règles de cycle de vie](doc:lifecycle) et les [limites](doc:limits).
+
+Utilisez les liens précédent/suivant pour suivre le parcours d’intégration sans chercher dans l’arbre. Les résultats de recherche indiquent leur rubrique et peuvent ouvrir directement la section correspondante. Effacez les filtres si une requête semble vide. Les schémas possèdent une explication textuelle et un agrandissement dans la fenêtre ; le graphe des modules conserve le défilement ordinaire jusqu’au choix **Explorer le graphe**.

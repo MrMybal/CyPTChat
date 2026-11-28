@@ -2,10 +2,11 @@
 id: limits
 title: Operating limits
 description: Understand authority availability, file recovery bounds, RTC topology and host responsibilities.
-section: Operations
-parent: overview
-order: 90
-revision: 1
+section: Reference
+order: 110
+revision: 2
+previous: troubleshooting
+next: api
 ---
 
 ## Authorization and availability {#authorization}

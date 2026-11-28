@@ -1,0 +1,350 @@
+{
+  "pages": [
+    {
+      "id": "api",
+      "locale": "en",
+      "headings": [
+        "core",
+        "sync-ui",
+        "files",
+        "rtc"
+      ],
+      "anchors": []
+    },
+    {
+      "id": "attachments",
+      "locale": "en",
+      "headings": [
+        "download",
+        "sources",
+        "pause",
+        "restart",
+        "options"
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9",
+        "L10",
+        "L11",
+        "L12",
+        "code-2-L1",
+        "code-2-L2",
+        "code-2-L3",
+        "code-2-L4"
+      ]
+    },
+    {
+      "id": "authorization",
+      "locale": "en",
+      "headings": [
+        "identity",
+        "decisions",
+        "rights",
+        "revocation"
+      ],
+      "anchors": []
+    },
+    {
+      "id": "bridge",
+      "locale": "en",
+      "headings": [
+        "boundary",
+        "methods",
+        "rendering"
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7"
+      ]
+    },
+    {
+      "id": "integration",
+      "locale": "en",
+      "headings": [
+        "modules",
+        "build",
+        "engine"
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "code-2-L1",
+        "code-2-L2",
+        "code-2-L3",
+        "code-3-L1",
+        "code-3-L2",
+        "code-3-L3",
+        "code-3-L4",
+        "code-3-L5",
+        "code-3-L6",
+        "code-3-L7",
+        "code-3-L8",
+        "code-3-L9"
+      ]
+    },
+    {
+      "id": "licensing",
+      "locale": "en",
+      "headings": [
+        "components",
+        "distribution"
+      ],
+      "anchors": []
+    },
+    {
+      "id": "lifecycle",
+      "locale": "en",
+      "headings": [
+        "threads",
+        "shutdown",
+        "storage"
+      ],
+      "anchors": []
+    },
+    {
+      "id": "limits",
+      "locale": "en",
+      "headings": [
+        "authorization",
+        "files",
+        "scale",
+        "platforms"
+      ],
+      "anchors": []
+    },
+    {
+      "id": "overview",
+      "locale": "en",
+      "headings": [
+        "getting-started",
+        "topics"
+      ],
+      "anchors": []
+    },
+    {
+      "id": "rtc",
+      "locale": "en",
+      "headings": [
+        "sessions",
+        "pipelines",
+        "rooms"
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9",
+        "L10",
+        "L11"
+      ]
+    },
+    {
+      "id": "sync",
+      "locale": "en",
+      "headings": [
+        "network",
+        "history",
+        "segments"
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "code-2-L1",
+        "code-2-L2",
+        "code-2-L3"
+      ]
+    },
+    {
+      "id": "api",
+      "locale": "fr",
+      "headings": [
+        "core",
+        "sync-ui",
+        "files",
+        "rtc"
+      ],
+      "anchors": []
+    },
+    {
+      "id": "attachments",
+      "locale": "fr",
+      "headings": [
+        "download",
+        "sources",
+        "pause",
+        "restart",
+        "options"
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9",
+        "L10",
+        "L11",
+        "L12",
+        "code-2-L1",
+        "code-2-L2",
+        "code-2-L3",
+        "code-2-L4"
+      ]
+    },
+    {
+      "id": "authorization",
+      "locale": "fr",
+      "headings": [
+        "identity",
+        "decisions",
+        "rights",
+        "revocation"
+      ],
+      "anchors": []
+    },
+    {
+      "id": "bridge",
+      "locale": "fr",
+      "headings": [
+        "boundary",
+        "methods",
+        "rendering"
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7"
+      ]
+    },
+    {
+      "id": "integration",
+      "locale": "fr",
+      "headings": [
+        "modules",
+        "build",
+        "engine"
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "code-2-L1",
+        "code-2-L2",
+        "code-2-L3",
+        "code-3-L1",
+        "code-3-L2",
+        "code-3-L3",
+        "code-3-L4",
+        "code-3-L5",
+        "code-3-L6",
+        "code-3-L7",
+        "code-3-L8",
+        "code-3-L9"
+      ]
+    },
+    {
+      "id": "licensing",
+      "locale": "fr",
+      "headings": [
+        "components",
+        "distribution"
+      ],
+      "anchors": []
+    },
+    {
+      "id": "lifecycle",
+      "locale": "fr",
+      "headings": [
+        "threads",
+        "shutdown",
+        "storage"
+      ],
+      "anchors": []
+    },
+    {
+      "id": "limits",
+      "locale": "fr",
+      "headings": [
+        "authorization",
+        "files",
+        "scale",
+        "platforms"
+      ],
+      "anchors": []
+    },
+    {
+      "id": "overview",
+      "locale": "fr",
+      "headings": [
+        "getting-started",
+        "topics"
+      ],
+      "anchors": []
+    },
+    {
+      "id": "rtc",
+      "locale": "fr",
+      "headings": [
+        "sessions",
+        "pipelines",
+        "rooms"
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9",
+        "L10",
+        "L11"
+      ]
+    },
+    {
+      "id": "sync",
+      "locale": "fr",
+      "headings": [
+        "network",
+        "history",
+        "segments"
+      ],
+      "anchors": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "code-2-L1",
+        "code-2-L2",
+        "code-2-L3"
+      ]
+    }
+  ]
+}

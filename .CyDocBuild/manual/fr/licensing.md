@@ -3,9 +3,10 @@ id: licensing
 title: Licences et distribution
 description: Conserver les notices de la bibliothèque et des composants optionnels dans votre distribution.
 section: Référence
-parent: overview
-order: 100
-sourceRevision: 1
+order: 130
+sourceRevision: 2
+previous: api
+next: ""
 ---
 
 ## Bibliothèque et composants {#components}
@@ -21,7 +22,7 @@ Le code original de CyPTChat est sous MIT, copyright 2026 Cyberalien. Conservez 
 | CyTransport | MIT | Réseau optionnel |
 | CyPSend Core/Blake3 | MIT avec sa notice BLAKE3 | Transferts optionnels |
 | CyRTC Core | MIT | Sessions temps réel optionnelles |
-| CyDoc 0.1.0, PrismJS, Marked | MIT | Ce manuel local uniquement |
+| CyDoc 0.2.0, PrismJS, Marked | MIT | Ce manuel local uniquement |
 
 ## Éléments à distribuer {#distribution}
 

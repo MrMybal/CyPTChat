@@ -3,10 +3,12 @@ id: attachments
 title: Transferts de pièces jointes
 description: Publier, découvrir, télécharger, suspendre et reprendre des fichiers autorisés avec CyPSend.
 section: Guides
-parent: integration
-order: 40
-sourceRevision: 1
+order: 60
+sourceRevision: 2
+previous: tutorial
+next: rtc
 ---
+
 
 ## Publier et télécharger {#download}
 
@@ -73,3 +75,11 @@ Utilisez `onAutomaticResume(operationId, result)` pour les exécutions automatiq
 | `automaticRetryMinimum/Maximum` | 1 / 30 secondes | Bornes du délai exponentiel entre essais |
 
 Un seul fournisseur possède le cache sous verrou OS. Ne le partagez jamais entre identités ou fournisseurs actifs. Les anciens journaux migrent vers le schéma tenant compte de la pause ; les anciens binaires refusent son marqueur versionné. Aucun quota ni éviction automatique des objets complets n’est fourni. Protégez le cache selon la politique disque de l’application. Consultez les [limites](doc:limits#files).
+
+## Comprendre les états de reprise {#recovery-flow}
+
+```diagram
+{"type":"flow","title":"Téléchargements sauvegardés et pause manuelle","description":"Le démarrage automatique ne considère que les opérations non suspendues. La reprise manuelle vérifie droits et capacité ; annulation ou révocation connue supprime l’opération.","nodes":[{"id":"saved","label":"Opération sauvegardée non suspendue","x":20,"y":20,"link":"doc:attachments#restart"},{"id":"gate","label":"Droits récents + source disponible","x":300,"y":20,"kind":"decision"},{"id":"active","label":"Téléchargement actif","x":600,"y":20},{"id":"paused","label":"Opération en pause + blocs conservés","x":600,"y":230,"link":"doc:attachments#pause"},{"id":"resume","label":"Reprise explicite + droits/capacité","x":300,"y":230},{"id":"removed","label":"Annulation / révocation connue : suppression","x":20,"y":370}],"edges":[{"from":"saved","to":"gate"},{"from":"gate","to":"active","label":"Prêt"},{"from":"active","to":"paused","label":"Pause"},{"from":"paused","to":"resume","label":"Reprise demandée"},{"from":"resume","to":"active","label":"Valide"},{"from":"paused","to":"removed"}]}
+```
+
+Une exécution automatique attendant les contrôles récents diffère d’une pause manuelle. Consultez l’indicateur sauvegardé `paused` avant de décider une reprise ; ni délai de nouvel essai ni nouvelle source ne l’efface. Le [diagnostic des téléchargements](doc:troubleshooting#downloads) donne les erreurs et actions correspondantes.
